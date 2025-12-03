@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MoLibrary Dashboard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Neon Button */
+        .btn-neon {
+            background-color: #39ff14;
+            color: #111;
+            font-weight: bold;
+            border-radius: 20px;
+            transition: 0.3s ease;
+            padding: 10px 20px;
+        }
+        .btn-neon:hover {
+            background-color: #2fb312;
+            color: white;
+        }
+
+        /* The Dashboard Card */
+        .dashboard-card {
+            background: #1d1d1d;
+            border-radius: 15px;
+            padding: 25px;
+            width: 350px;
+            margin: 40px auto;
+            box-shadow: 0 0 18px #39ff14;
+        }
+
+        .dashboard-title {
+            text-align: center;
+            color: #39ff14;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .label {
+            color: #999;
+        }
+
+        .value {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .menu-title {
+            color: #39ff14;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR (Your original design) -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="#">MoLibrary</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+
+                <li class="nav-item"><a class="nav-link" href="/">HOME</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">REGISTER</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">LOGIN</a></li>
+
+                <li class="nav-item"><a class="nav-link active" href="#">iCARD</a></li>
+
+                <li class="nav-item"><a class="nav-link" href="/logout">LOGOUT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- iCARD Menu Title -->
+    <div class="menu-title">Your iCard</div>
+
+    <!-- Dashboard Card -->
+    <div class="dashboard-card">
+        <h2 class="dashboard-title">User Dashboard</h2>
+
+        <div class="info-row">
+            <span class="label">Name:</span>
+            <span class="value" th:text="${user.name}"></span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">ID:</span>
+            <span class="value" th:text="${userId}"></span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Mobile:</span>
+            <span class="value" th:text="${user.mobile}"></span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Location:</span>
+            <span class="value">Global</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Authentication By:</span>
+            <span class="value" th:text="${authId}"></span>
+        </div>
+
+        <br>
+
+        <!-- ACTION BUTTONS -->
+        <a href="/books" class="btn btn-neon btn-block">See All Books</a>
+        <a href="/borrow" class="btn btn-neon btn-block">Borrow Book</a>
+
+    </div>
+
+</body>
+</html>

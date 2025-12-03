@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoLibrary | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --color-dark-bg: #090909;
+            --color-dark-surface: #1a1a1a;
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #a0a0a0;
+            --color-neon-primary: #39ff14;
+            --color-neon-shadow: rgba(57, 255, 20, 0.6);
+            --space-base: 1rem;
+            --space-lg: 2.5rem;
+            --space-xl: 5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-text-primary);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: var(--space-xl) 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-heading {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: var(--space-lg);
+            color: var(--color-text-primary);
+        }
+
+        .neon-text {
+            color: var(--color-neon-primary);
+            text-shadow: 0 0 10px var(--color-neon-shadow), 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+
+        .nav-bar {
+            background-color: var(--color-dark-surface);
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            border-bottom: 2px solid var(--color-neon-primary);
+        }
+
+        .nav-bar a {
+            margin-right: 1.5rem;
+            font-weight: 600;
+        }
+
+        .card {
+            background-color: var(--color-dark-surface);
+            padding: var(--space-lg);
+            border-radius: 1rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: var(--space-lg);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px var(--color-neon-shadow);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .btn-primary-neon {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--color-neon-primary);
+            color: var(--color-neon-primary);
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-neon:hover {
+            background-color: rgba(57, 255, 20, 0.2);
+            box-shadow: 0 0 20px var(--color-neon-shadow);
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background-color: #1a1a1a;
+            color: var(--color-text-primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="nav-bar">
+        <div>
+            <span class="neon-text">MoLibrary</span> Admin
+        </div>
+        <div>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#add-book">Add Book</a>
+            <a href="#view-books">View Books</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard Cards -->
+        <section id="dashboard" class="section">
+            <h2 class="section-heading text-center">Admin Dashboard</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3 class="card-title">Total Books</h3>
+                    <p class="card-description" th:text="${totalBooks}">0</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Active Users</h3>
+                    <p class="card-description" th:text="${activeUsers}">0</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Pending Requests</h3>
+                    <p class="card-description" th:text="${pendingRequests}">0</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="container divider-line"></div>
+
+        <!-- Add Book Form -->
+        <section id="add-book" class="section">
+            <h2 class="section-heading text-center">Add New Book</h2>
+            <div class="card">
+                <form th:action="@{/admin/add-book}" method="post" th:object="${book}">
+                    <input type="text" th:field="*{title}" placeholder="Book Title" required>
+                    <input type="text" th:field="*{author}" placeholder="Author" required>
+                    <input type="text" th:field="*{category}" placeholder="Category" required>
+                    <input type="number" th:field="*{year}" placeholder="Year" required>
+                    <button class="btn-primary-neon" type="submit">Add Book</button>
+                </form>
+            </div>
+        </section>
+
+        <div class="container divider-line"></div>
+
+        <!-- View Books -->
+        <section id="view-books" class="section">
+            <h2 class="section-heading text-center">Books in Library</h2>
+            <div class="card-grid" id="books-list">
+                <div class="card" th:each="book : ${allBooks}">
+                    <h3 class="card-title" th:text="${book.title}">Book Title</h3>
+                    <p class="card-description" th:text="'Author: ' + ${book.author}">Author: </p>
+                    <p class="card-description" th:text="'Category: ' + ${book.category}">Category: </p>
+                    <p class="card-description" th:text="'Year: ' + ${book.year}">Year: </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

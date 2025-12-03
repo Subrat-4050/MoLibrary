@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoLibrary | Global Library Network Access</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --color-dark-bg: #090909;
+            --color-dark-surface: #1a1a1a;
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #a0a0a0;
+            --color-neon-primary: #39ff14;
+            --color-neon-shadow: rgba(57, 255, 20, 0.6);
+            --color-success-bg: #15803d;
+            --space-base: 1rem;
+            --space-lg: 2.5rem;
+            --space-xl: 5rem;
+            --space-xxl: 8rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-text-primary);
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: var(--space-xxl) 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .text-white {
+            color: var(--color-text-primary) !important;
+        }
+
+        .text-success {
+            color: var(--color-neon-primary) !important;
+        }
+
+        .text-light {
+            color: #f0f0f0;
+        }
+
+        .section-heading {
+            display: inline-block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: var(--space-xl);
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid rgba(57, 255, 20, 0.5);
+            color: var(--color-text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .section-heading {
+                font-size: 2rem;
+                margin-bottom: var(--space-lg);
+            }
+        }
+
+        .text-neon {
+            color: var(--color-neon-primary) !important;
+        }
+
+        .neon-text {
+            color: var(--color-neon-primary);
+            text-shadow: 0 0 10px var(--color-neon-shadow), 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+
+        .neon-glow-border {
+            border: 2px solid rgba(57, 255, 20, 0.3);
+            box-shadow: 0 0 20px var(--color-neon-shadow);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .neon-glow-border:hover {
+            box-shadow: 0 0 30px var(--color-neon-shadow);
+        }
+
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--color-neon-primary), transparent);
+            opacity: 0.3;
+            margin: var(--space-xl) auto;
+        }
+
+
+        .btn {
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-xl {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-secondary {
+            background: none;
+            border-color: var(--color-text-secondary);
+            color: var(--color-text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-primary-neon {
+            background: none;
+            border-color: var(--color-neon-primary);
+            color: var(--color-neon-primary);
+            box-shadow: 0 0 10px var(--color-neon-shadow);
+        }
+
+        .btn-primary-neon:hover {
+            background-color: rgba(57, 255, 20, 0.15);
+            box-shadow: 0 0 20px var(--color-neon-shadow);
+        }
+
+        .btn-primary-cta {
+            background-color: var(--color-neon-primary);
+            color: var(--color-dark-bg);
+            border-color: var(--color-neon-primary);
+            font-weight: 800;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.8);
+        }
+
+        .btn-primary-cta:hover {
+            background-color: #2fb312;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 1);
+        }
+
+        .btn-outline {
+            background: none;
+            border-color: var(--color-text-primary);
+            color: var(--color-text-primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-neon-primary);
+            color: var(--color-neon-primary);
+        }
+
+        .icon-left {
+            margin-right: 0.5rem;
+        }
+
+        .navbar-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(9, 9, 9, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(57, 255, 20, 0.1);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .nav-item {
+            font-weight: 600;
+            color: var(--color-text-primary);
+            padding: 0.25rem 0;
+        }
+
+        .nav-item:hover,
+        .mobile-nav-item:hover {
+            color: var(--color-neon-primary);
+            text-shadow: 0 0 5px var(--color-neon-shadow);
+        }
+
+        .admin-link {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            align-self: center;
+            padding-top: 0.5rem;
+        }
+
+        .admin-link:hover {
+            color: #ffd700;
+            text-shadow: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-text-primary);
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-ctas {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .navbar-content {
+                justify-content: space-between;
+            }
+        }
+
+
+        .hero-section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-xxl);
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 60%;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: var(--space-base);
+        }
+
+        .hero-heading {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: var(--space-lg);
+            color: var(--color-text-primary);
+        }
+
+        .hero-subtext {
+            font-size: 1.3rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-xl);
+            max-width: 90%;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: var(--space-lg);
+        }
+
+        .hero-visual {
+            flex-shrink: 0;
+            width: 350px;
+            height: 350px;
+        }
+
+        .visual-box {
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 26, 26, 0.5);
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-huge {
+            font-size: 10rem;
+            opacity: 0.8;
+        }
+
+        .visual-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            margin-top: var(--space-base);
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 20px var(--color-neon-shadow);
+            }
+
+            50% {
+                box-shadow: 0 0 45px var(--color-neon-shadow);
+            }
+
+            100% {
+                box-shadow: 0 0 20px var(--color-neon-shadow);
+            }
+        }
+
+        .hero-animation {
+            animation: pulseGlow 5s infinite alternate;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                gap: var(--space-lg);
+            }
+
+            .hero-text {
+                max-width: 100%;
+                order: 2;
+            }
+
+            .hero-visual {
+                order: 1;
+            }
+
+            .hero-heading {
+                font-size: 3rem;
+            }
+
+            .hero-subtext {
+                font-size: 1.1rem;
+                max-width: 100%;
+            }
+
+            .hero-ctas {
+                justify-content: center;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-xl {
+                width: 100%;
+            }
+        }
+
+        .two-col-layout {
+            display: flex;
+            gap: var(--space-xxl);
+            align-items: center;
+        }
+
+        .col-text {
+            flex: 2;
+        }
+
+        .col-text p {
+            margin-bottom: var(--space-lg);
+            color: var(--color-text-secondary);
+        }
+
+        .lead-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--space-lg);
+            color: var(--color-text-primary);
+        }
+
+        .col-card {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        @media (max-width: 1024px) {
+            .two-col-layout {
+                flex-direction: column;
+                gap: var(--space-xl);
+            }
+
+            .col-card {
+                order: 1;
+            }
+
+            .col-text {
+                order: 2;
+                text-align: center;
+            }
+        }
+
+        .card {
+            background-color: var(--color-dark-surface);
+            padding: var(--space-lg);
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-neon-border {
+            border: 2px solid var(--color-neon-primary);
+            box-shadow: 0 0 15px var(--color-neon-shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .card-neon-border:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px var(--color-neon-shadow);
+        }
+
+        .icon-large {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .icon-medium {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: var(--space-lg);
+            flex-wrap: wrap;
+            padding: var(--space-lg) 0;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 150px;
+            background-color: var(--color-dark-surface);
+            padding: var(--space-lg);
+            border-radius: 0.75rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--color-neon-shadow);
+        }
+
+        .metric-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-xl);
+        }
+
+        .feature-card {
+            background-color: var(--color-dark-surface);
+            padding: var(--space-lg) 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-border-top {
+            border-top: 5px solid var(--color-neon-primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-xl);
+            text-align: left;
+            margin-top: var(--space-xl);
+        }
+
+        .goal-item {
+            background-color: var(--color-dark-surface);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            height: 100%;
+        }
+
+        .card-subtle-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .goal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .goal-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .goal-list li {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--color-text-primary);
+        }
+
+        .list-bullet {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+            line-height: 0;
+        }
+
+
+        .form-container {
+            display: flex;
+            justify-content: center;
+            margin-top: var(--space-xl);
+        }
+
+        .card-login {
+            width: 100%;
+            max-width: 450px;
+            padding: var(--space-xl);
+            background-color: var(--color-dark-surface);
+        }
+
+        .form-subtext {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: var(--color-text-primary);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-neon-primary);
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+        }
+
+        .btn-full-width {
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .form-link {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+
+        .footer {
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background-color: #111;
+        }
+
+        .small-text {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        .mobile-fixed-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--color-dark-bg);
+            border-top: 1px solid #1f1f1f;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            justify-content: space-around;
+            padding: 0.75rem 0;
+        }
+
+        .mobile-nav-item {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--color-text-secondary);
+            line-height: 1.2;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .mobile-cta {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-fixed-bar {
+                display: flex;
+            }
+
+            body {
+                padding-bottom: 60px;
+            }
+
+            .hero-heading {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .section {
+                padding: var(--space-xl) 0;
+            }
+
+            .hero-section {
+                padding-top: var(--space-xl);
+                padding-bottom: var(--space-xl);
+            }
+
+            .hero-heading {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtext {
+                font-size: 1rem;
+            }
+
+            .stat-item {
+                min-width: 45%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar-sticky">
+        <div class="container navbar-content">
+            <a class="logo" href="#">
+                <span class="neon-text">Mo</span>Library
+            </a>
+
+            <nav class="nav-links">
+                <a class="nav-item" href="#about">About</a>
+                <a class="nav-item" href="#why-us">Why Us</a>
+                <a class="nav-item" href="#metrics">Metrics</a>
+                <a class="nav-item" href="#goals">Mission</a>
+                <a class="nav-item admin-link" href="/admin/login">Admin Login</a>
+            </nav>
+
+            <div class="nav-ctas">
+                <a href="/login" class="btn btn-secondary">Login</a>
+                <a href="/register" class="btn btn-primary-neon">Register</a>
+            </div>
+
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="section hero-section">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <p class="tagline text-neon">The Future of Library Access</p>
+                    <h1 class="hero-heading">
+                        <span class="neon-text">Connect to</span> <span class="text-white">1000+</span> Libraries
+                        Instantly.
+                    </h1>
+                    <p class="hero-subtext">
+                        MoLibrary is the single access key to a vast network of partner libraries, providing
+                        **unprecedented global mobility**. Join once, read anywhere.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#register" class="btn btn-xl btn-primary-cta">
+                            <i class="fas fa-user-plus icon-left"></i> Get Started Now
+                        </a>
+                        <a href="#explore" class="btn btn-xl btn-outline">
+                            Explore Network
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="visual-box neon-glow-border hero-animation">
+                        <i class="fas fa-satellite-dish icon-huge neon-text"></i>
+                        <div class="visual-label">GLOBAL ACCESS HUB</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container divider-line"></div>
+
+        <section id="about" class="section">
+            <div class="container two-col-layout">
+                <div class="col-text text-left">
+                    <h2 class="section-heading">The <span class="neon-text">MoLibrary</span> Advantage</h2>
+                    <p class="lead-text text-light">
+                        MoLibrary is the definitive **dynamic service hub**, unifying access to the resources of over
+                        1000 independent partner libraries globally through a single digital passport.
+                    </p>
+                    <p>
+                        Our platform dissolves the complex administrative barriers traditional libraries impose. With
+                        one MoLibrary account, students instantly access their chosen library's full physical and
+                        digital collection, regardless of local residency requirements.
+                    </p>
+                    <p>
+                        This seamless integration ensures academic resources are always accessible, supporting the
+                        modern, mobile student on exchange programs, gap years, or remote learning journeys.
+                    </p>
+                </div>
+                <div class="col-card">
+                    <div class="card card-neon-border text-center shadow-lg">
+                        <i class="fas fa-key icon-large neon-text"></i>
+                        <h3 class="card-title">Single Digital Key</h3>
+                        <p class="card-description">One passport, thousands of destinations. Maximum utility, zero
+                            hassle.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container divider-line"></div>
+
+        <section id="metrics" class="section text-center">
+            <div class="container">
+                <h2 class="section-heading">Our Impact in <span class="neon-text">Numbers</span></h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-network-wired icon-medium neon-text"></i>
+                        <p class="metric-number text-success" data-target="1050">0</p>
+                        <p class="stat-label">Connected Libraries</p>
+                    </div>
+
+                    <div class="stat-item">
+                        <i class="fas fa-redo-alt icon-medium neon-text"></i>
+                        <p class="metric-number text-success" data-target="1">0</p>
+                        <p class="stat-label">Location Change/Month</p>
+                    </div>
+
+                    <div class="stat-item">
+                        <i class="fas fa-users icon-medium neon-text"></i>
+                        <p class="metric-number text-success" data-target="85000">0</p>
+                        <p class="stat-label">Active Student Users</p>
+                    </div>
+
+                    <div class="stat-item">
+                        <i class="fas fa-globe-americas icon-medium neon-text"></i>
+                        <p class="metric-number text-success" data-target="50">0</p>
+                        <p class="stat-label">Countries in Network</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container divider-line"></div>
+
+        <section id="why-us" class="section text-center">
+            <div class="container">
+                <h2 class="section-heading">Mobility Redefined by <span class="neon-text">MoLibrary</span></h2>
+                <div class="features-grid">
+                    <div class="feature-card feature-border-top">
+                        <i class="fas fa-plane-departure icon-large neon-text"></i>
+                        <h3 class="card-title">The Nomadic Student</h3>
+                        <p class="card-description">Freedom to switch your resource location monthly. Ideal for
+                            researchers, exchange students, and world travelers who need constant academic access.</p>
+                    </div>
+
+                    <div class="feature-card feature-border-top">
+                        <i class="fas fa-fingerprint icon-large neon-text"></i>
+                        <h3 class="card-title">Biometric Simplicity</h3>
+                        <p class="card-description">Forget multiple ID cards. Our single digital ID provides instant,
+                            verified access across the entire global partner network.</p>
+                    </div>
+
+                    <div class="feature-card feature-border-top">
+                        <i class="fas fa-desktop icon-large neon-text"></i>
+                        <h3 class="card-title">Smart Dashboard</h3>
+                        <p class="card-description">All your borrowing history, reservations, digital downloads, and
+                            location settings managed intuitively from one secure, glowing dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container divider-line"></div>
+
+        <section id="goals" class="section text-center">
+            <div class="container">
+                <h2 class="section-heading">Our <span class="neon-text">Vision</span> & Core Commitments</h2>
+                <div class="goals-grid">
+
+                    <div class="goal-item card-subtle-border">
+                        <h3 class="goal-title text-neon"><i class="fas fa-bullseye icon-left"></i> Mission</h3>
+                        <p>To establish the single, most robust, and flexible access point for students worldwide,
+                            connecting them seamlessly to physical and digital library resources, thereby promoting
+                            truly borderless education.</p>
+                    </div>
+
+                    <div class="goal-item card-subtle-border">
+                        <h3 class="goal-title text-neon"><i class="fas fa-glasses icon-left"></i> Vision</h3>
+                        <p>We aim to eliminate geographical and bureaucratic barriers to learning by integrating every
+                            significant academic and public library into the MoLibrary network, democratizing global
+                            knowledge access.</p>
+                    </div>
+
+                    <div class="goal-item card-subtle-border">
+                        <h3 class="goal-title text-neon"><i class="fas fa-rocket icon-left"></i> Key Goals</h3>
+                        <ul class="goal-list">
+                            <li><span class="neon-text list-bullet">&bull;</span> Expand the network to **2000+
+                                libraries** globally by next year.</li>
+                            <li><span class="neon-text list-bullet">&bull;</span> Launch the dedicated, geo-aware
+                                MoLibrary mobile application.</li>
+                            <li><span class="neon-text list-bullet">&bull;</span> Maintain network reliability and
+                                uptime at an enterprise standard of 99.99%.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container divider-line"></div>
+
+        <section id="admin-login" class="section">
+            <div class="container text-center">
+                <h2 class="section-heading"><span class="neon-text">Secure</span> Admin Access Portal</h2>
+                <div class="form-container">
+                    <div class="card card-login neon-glow-border">
+                        <p class="form-subtext">Restricted portal for MoLibrary and Partner Library administrators.</p>
+                        <form>
+                            <div class="form-group">
+                                <label for="admin-email">Email Address</label>
+                                <input type="email" id="admin-email" placeholder="admin@molibrary.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-password">Password</label>
+                                <input type="password" id="admin-password" placeholder="********" required>
+                            </div>
+                            <button type="submit" class="btn btn-lg btn-primary-cta btn-full-width">
+                                <i class="fas fa-sign-in-alt icon-left"></i> Log in Securely
+                            </button>
+                            <p class="form-link">
+                                <a href="#" class="admin-link">Trouble logging in?</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="login" class="invisible-target"></div>
+        <div id="register" class="invisible-target"></div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2025 MoLibrary Project. All rights reserved. <span class="neon-text fw-medium">Hub Service
+                    v1.2</span></p>
+            <p class="small-text">Empowering students through borderless library access.</p>
+        </div>
+    </footer>
+
+    <div class="mobile-fixed-bar">
+        <a href="#admin-login" class="mobile-nav-item admin-link">
+            <i class="fas fa-user-cog"></i><br>Admin
+        </a>
+        <a href="#login" class="mobile-nav-item">
+            <i class="fas fa-sign-in-alt"></i><br>Login
+        </a>
+        <a href="#register" class="mobile-nav-item btn-primary-neon mobile-cta">
+            <i class="fas fa-user-plus"></i> Register
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.metric-number');
+    
+    const animateCounter = (el) => {
+        const target = +el.getAttribute('data-target');
+        let count = 0;
+        const duration = 2000; // 2 seconds
+        const startTime = performance.now();
+
+        const updateCount = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            
+            const easedProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+            
+            count = easedProgress * target;
+            
+            if (progress < 1) {
+                el.innerText = Math.ceil(count).toLocaleString();
+                requestAnimationFrame(updateCount);
+            } else {
+                el.innerText = target.toLocaleString();
+            }
+        };
+        requestAnimationFrame(updateCount);
+    };
+
+    const options = {
+        threshold: 0.5 
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, options);
+
+    counters.forEach(counter => {
+        observer.observe(counter);
+    });
+    
+    const navLinks = document.querySelector('.nav-links');
+    const menuToggle = document.querySelector('.menu-toggle');
+    
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks) {
+                alert('Mobile menu toggle activated. In a full implementation, the navigation would now slide out.');
+            }
+        });
+    }
+});
+    </script>
+</body>
+
+</html>
